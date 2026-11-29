@@ -85,6 +85,22 @@ class Matrix:
                     return False
         return True
 
+    def __add__(self, other):
+        from .addition import __add__
+        return __add__(self, other)
+
+    def __sub__(self, other):
+        from .subtraction import __sub__
+        return __sub__(self,other)
+
+    def __mul__(self, other):
+        from .multiplication import __mul__
+        return __mul__(self, other)
+
+    def __rmul__(self, other):
+        from .multiplication import __mul__
+        return __mul__(other, self)
+
 
     # Property checking whether the matrix is a zero matrix
     @property
@@ -141,7 +157,7 @@ class Matrix:
         if nb_lines < 0 or nb_columns < 0:
             raise ValueError("Dimensions cannot be negative")
         
-        return cls([[ 0 for c in range(nb_columns)] for l in range(nb_lines)])
+        return cls([[ Fraction(0) for c in range(nb_columns)] for l in range(nb_lines)])
 
     """
         Class method used to create a identity matrix
