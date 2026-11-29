@@ -73,7 +73,13 @@ class Fraction :
 
         return Fraction(a, b-a).gcd()
 
+
     def __eq__(self, other):
+
+        """
+            **Method for comparing fractions:** The same number can be represented by several equivalent fractions. 
+            To compare two fractions, we can rewrite them with a common denominator and then compare their numerators.
+        """
 
         if isinstance(other, int):
             other = Fraction(other)
@@ -85,6 +91,10 @@ class Fraction :
             self.numerator * other.denominator
             == other.numerator * self.denominator
         )
+
+    """
+        A method that utilises addition, subtraction and multiplication. This helps to simplify the coding process.
+    """
 
     def __add__(self,other) : 
 
@@ -138,6 +148,10 @@ class Fraction :
 
     def __rmul__(self, other):
         return self.__mul__(other)
+
+    """
+        =============================================================================================
+    """
 
 
     def __repr__(self):

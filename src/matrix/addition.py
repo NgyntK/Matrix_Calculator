@@ -1,5 +1,16 @@
 from src.matrix.matrix import Matrix
 
+"""
+A method for adding two matrices.
+
+Two matrices can be added if and only if they have the same dimensions.
+In this case, each element of the first matrix is added to the corresponding element of the second matrix 
+(the element in the same row and column).
+
+**Please note:** Matrix addition is commutative.
+
+"""
+
 def __add__(A,B) :
 
     if not isinstance(A,Matrix) or not isinstance(B,Matrix) :

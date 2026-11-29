@@ -1,5 +1,14 @@
 from src.matrix.matrix import Matrix
 
+"""
+Two matrices can be subtracted if and only if they have the same dimensions.
+
+In this case, each element of the first matrix is subtracted by the corresponding element of the second matrix 
+(the element in the same row and column).
+
+**Please note:** Matrix subtraction is not commutative, meaning that A - B ≠ B - A.
+"""
+
 def __sub__(A,B) :
 
     if not isinstance(A,Matrix) or not isinstance(B,Matrix) :

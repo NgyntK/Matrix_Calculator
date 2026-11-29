@@ -85,6 +85,9 @@ class Matrix:
                     return False
         return True
 
+    """
+    A method that utilises addition, subtraction and multiplication. This helps to simplify the coding process.
+    """
     def __add__(self, other):
         from .addition import __add__
         return __add__(self, other)
@@ -100,7 +103,10 @@ class Matrix:
     def __rmul__(self, other):
         from .multiplication import __mul__
         return __mul__(other, self)
-
+    
+    """
+    ====================================================================================================
+    """
 
     # Property checking whether the matrix is a zero matrix
     @property
@@ -162,7 +168,7 @@ class Matrix:
     """
         Class method used to create a identity matrix
         Useful for matrix calculations
-        """
+    """
     @classmethod
     def identity(cls, nb_lines_columns):
             data = cls.zero(nb_lines_columns,nb_lines_columns).data
