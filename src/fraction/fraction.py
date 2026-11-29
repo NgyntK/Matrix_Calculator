@@ -86,45 +86,58 @@ class Fraction :
             == other.numerator * self.denominator
         )
 
-    def add(self,other) : 
+    def __add__(self,other) : 
 
-        """
-        Add two fractions.
-        """
+        if isinstance(other, int):
+            other = Fraction(other)
 
-        if not (isinstance(self , Fraction) and isinstance(other, Fraction)) :
+        if not isinstance(other, Fraction):
             raise TypeError("variables must be fractions")
+        
         a,b = self.numerator , self.denominator
         c,d = other.numerator , other.denominator
         
         return Fraction( a*d + c*b , b*d ).simplify()
 
-    def sub(self,other) : 
+    def __radd__(self, other):
+        return self.__add__(other)
+
+
+    def __sub__(self,other) : 
     
-        """
-        subtract two fractions
-        """
+        if isinstance(other, int):
+            other = Fraction(other)
     
-        if not (isinstance(self , Fraction) and isinstance(other,Fraction)) :
+        if not isinstance(other, Fraction):
             raise TypeError("variables must be fractions")
+        
         a,b = self.numerator , self.denominator
         c,d = other.numerator , other.denominator
             
         return Fraction( a*d - c*b , b*d ).simplify()
 
+    def __rsub__(self, other):
+        if isinstance(other, int):
+            other = Fraction(other)
 
-    def mult(self,other) : 
+        return other.__sub__(self)
+
+
+    def __mul__(self,other) : 
         
-        """
-        multiplying two fractions
-        """
+        if isinstance(other, int):
+            other = Fraction(other)
         
-        if not ( isinstance(self,Fraction) and isinstance(other,Fraction)) :
+        if not isinstance(other, Fraction):
             raise TypeError("variables must be fractions")
+        
         a,b = self.numerator , self.denominator
         c,d = other.numerator , other.denominator
                 
         return Fraction( a*c , b*d ).simplify()
+
+    def __rmul__(self, other):
+        return self.__mul__(other)
 
 
     def __repr__(self):
