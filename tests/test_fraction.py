@@ -10,8 +10,6 @@ def test_fraction_creation():
     assert B.numerator == -5
     assert B.denominator == 10
 
-
-
 def test_fraction_eq() :
     A = Fraction(-5,10)
     B = Fraction(1,-2)
@@ -52,34 +50,34 @@ def test_fraction_simplify():
 def test_fraction_add():
     A = Fraction(2,3)
     B = Fraction(5,2)
-    assert A.add(B) == Fraction(19,6)
+    assert A + B == Fraction(19,6)
 
     C = Fraction(2,3)
     D = Fraction(-5,3)
-    assert C.add(D) == -1
+    assert C + D == -1
 
 
 def test_fraction_sub():
     A = Fraction(2,3)
     B = Fraction(5,2)
-    assert A.sub(B) == Fraction(-11,6)
+    assert A - B == Fraction(-11,6)
     
     C = Fraction(2,3)
     D = Fraction(-5,3)
-    assert C.sub(D) == Fraction(7,3)
+    assert C - D == Fraction(7,3)
 
 
 def test_fraction_mult():
     A = Fraction(2,3)
     B = Fraction(5,2)
-    assert A.mult(B) == Fraction(5,3)
+    assert A * B == Fraction(5,3)
 
     C = Fraction(2,3)
     D = Fraction(-5,3)
-    assert C.mult(D) == Fraction(-10,9)
+    assert C * D == Fraction(-10,9)
 
     E = Fraction(7,-3)
     F = Fraction(-5,3)
-    assert E.mult(F) == Fraction(35,9)
+    assert E * F == Fraction(35,9)
 
 
